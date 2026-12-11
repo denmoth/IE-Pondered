@@ -1,4 +1,5 @@
-# Immersive Engineering: Pondered
+<p align="center"><img src="src/main/resources/ie_pondered.png" alt="Immersive Engineering: Pondered logo" width="200"></p>
+<h1 align="center">Immersive Engineering: Pondered</h1>
 
 Create explains itself with Ponder scenes, Immersive Engineering hands you a book. This addon gives it the scenes.
 
