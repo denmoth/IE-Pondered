@@ -6,6 +6,7 @@ import blusunrize.immersiveengineering.api.tool.upgrade.UpgradeData;
 import blusunrize.immersiveengineering.api.wires.WireType;
 import blusunrize.immersiveengineering.common.items.upgrades.ToolUpgradeItem;
 import blusunrize.immersiveengineering.common.register.IEDataComponents;
+import com.denmoth.ponderedlib.Glow;
 import com.denmoth.ponderedlib.SceneKit;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.createmod.ponder.api.scene.SceneBuilder;
@@ -15,14 +16,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 /** What scenes about Immersive Engineering repeat on top of the common moves. */
 final class Kit extends SceneKit<Kit> {
@@ -139,5 +143,28 @@ final class Kit extends SceneKit<Kit> {
 		}
 		stack.set(IEDataComponents.UPGRADE_DATA, data);
 		return stack;
+	}
+
+	/** An electric arc. */
+	Kit bolt(Supplier<Vec3> from, Supplier<Vec3> to) {
+		glow(9, (brush, time) -> {
+			RandomSource random = RandomSource.create((long) (time / 2) * 341873128712L);
+			Vec3 a = from.get(), b = to.get(), last = a;
+			double spread = a.distanceTo(b) * .18;
+			for (int i = 1; i <= 8; i++) {
+				Vec3 next = a.lerp(b, i / 8d);
+				if (i < 8)
+					next = next.add((random.nextDouble() - .5) * spread, (random.nextDouble() - .5) * spread, (random.nextDouble() - .5) * spread);
+				brush.line(last, next, .025, 0xffd8f0ff);
+				brush.line(last, next, .065, 0xb04058e0);
+				last = next;
+			}
+		});
+		return this;
+	}
+
+	/** Fluid running through pipes along the given block columns (x, y, z triples). */
+	Glow flow(int rgb, double... path) {
+		return pulse(rgb, .29, path);
 	}
 }

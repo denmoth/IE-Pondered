@@ -86,10 +86,10 @@ public class UpgradeScenes {
 		t.k.talk("The Bayonet turns the Revolver into a weapon for close combat").pointAt(t.tip());
 		t.k.idle(45);
 		t.actor.swing();
-		near.hurt();
+		near.hurt().knockback(t.actor).go(3.9, 1, 3, .1);
 		t.k.idle(15);
 		t.actor.swing();
-		near.die();
+		near.knockback(t.actor).die();
 		t.k.idle(40);
 		t.fit("revolver_electro");
 		Actor shocked = t.foe(3);
@@ -168,7 +168,7 @@ public class UpgradeScenes {
 		k.idle(55);
 		actor.carried(false).relax().go(3.9, 1.6, 2.6, .28).swing();
 		k.idle(8);
-		foe.die();
+		foe.knockback(actor).die();
 		actor.swing();
 		k.puff(ParticleTypes.CRIT, foe.chest(), Vec3.ZERO, 8, 4).puff(ParticleTypes.CLOUD, new Vec3(3.7, 1.2, 2.2), Vec3.ZERO, 4, 3);
 		actor.go(3.9, 1, 2.6, .15);
@@ -206,7 +206,7 @@ public class UpgradeScenes {
 		k.idle(50);
 		actor.hurt();
 		k.bolt(() -> actor.feet().add(0, 2.1, 0), foe::chest);
-		foe.die();
+		foe.knockback(actor).die();
 		k.idle(60);
 	}
 
@@ -246,11 +246,11 @@ public class UpgradeScenes {
 		k.idle(45);
 		foe.swing();
 		k.bolt(() -> front, foe::chest);
-		foe.hurt();
+		foe.hurt().knockback(actor).go(3.4, 1, 3, .1);
 		k.idle(20);
 		foe.swing();
 		k.bolt(() -> front, foe::chest);
-		foe.die();
+		foe.knockback(actor).die();
 		k.idle(45).key().focus(front).hand("toolupgrade_shield_magnet", 4, 2, 3).idle(10);
 		actor.use(InteractionHand.OFF_HAND, false).offhand(ItemStack.EMPTY);
 		k.item("shield", 5.4, 1, 1, 4, 2, 3).idle(38);
