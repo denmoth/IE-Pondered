@@ -59,26 +59,32 @@ final class Machine {
 			show(0, y, 0, size.getX() - 1, y, size.getZ() - 1);
 			k.idle(Math.min(15, 90 / size.getY()));
 		}
-		k.idle(Math.max(20, 85 - 15 * size.getY()));
 		BlockPos hit = at(multiblock.getTriggerOffset());
+		boolean player = Actor.everywhere();
+		double z = origin.getZ() - .5, x = hit.getX() - .3;
+		Actor engineer = player ? Actor.player(k, -1, 1, z, -90).hold(Kit.stack("hammer")) : null;
+		int pause = Math.max(20, 85 - 15 * size.getY());
+		// comes over while the pattern is still being looked at
+		if (player)
+			engineer.go(x, 1, z, Actor.WALK);
+		k.idle(pause);
 		k.key().outline(PonderPalette.GREEN, hit.getX(), hit.getY(), hit.getZ(), 60);
 		k.s.overlay().showControls(hit.getCenter().add(0, .5, 0), Pointing.DOWN, 50).rightClick().withItem(Kit.stack("hammer"));
 		k.focus(hit.getCenter()).talkShared("form");
-		boolean player = Actor.everywhere();
-		double z = origin.getZ() - .5;
-		Actor engineer = player ? Actor.player(k, -1, 1, z, -90).hold(Kit.stack("hammer")) : null;
 		if (player) {
-			engineer.walk(hit.getX() - .3, 1, z).look(-45);
+			k.idle(Math.max(10, (int) ((x + 1) / Actor.WALK) + 12 - pause));
+			engineer.look(-45);
 			k.idle(10);
 			engineer.swing();
 			k.idle(4);
 		} else
-			k.idle(45);
+			k.idle(20);
 		k.s.addInstruction(this::form);
 		k.s.effects().indicateSuccess(hit);
-		k.idle(25);
+		// the text has to be read either way
+		k.idle(player ? 30 : 55);
 		if (player)
-			engineer.walk(-1, 1, z).leave();
+			engineer.leave(-1, 1, z);
 		return this;
 	}
 

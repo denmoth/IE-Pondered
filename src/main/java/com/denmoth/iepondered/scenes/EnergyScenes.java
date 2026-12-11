@@ -42,20 +42,22 @@ public class EnergyScenes {
 		k.show(1, 1, 2, 1, 1, 4).idle(5).place(LV, 1, 2, 3);
 		k.key(6, 2, 3).say("Connectors allow blocks to exchange energy over Wires");
 		k.key(6, 2, 3);
-		Actor engineer = Actor.player(k, 5.5, 1, 2, 0).hold(Kit.stack("wirecoil_copper")).look(-45);
-		if (!Actor.everywhere())
-			engineer.leave();
+		Actor engineer = Actor.everywhere() ? Actor.player(k, 5.5, 1, 2, 0).hold(Kit.stack("wirecoil_copper")).look(-45) : null;
 		k.idle(8).hand("wirecoil_copper", 6, 2, 3);
-		engineer.swing();
+		if (engineer != null)
+			engineer.swing();
 		k.idle(12);
-		engineer.walk(2.2, 1, 2).look(45);
+		if (engineer != null)
+			engineer.walk(2.2, 1, 2).look(45);
 		k.hand("wirecoil_copper", 1, 2, 3);
-		engineer.swing();
+		if (engineer != null)
+			engineer.swing();
 		WireElement wire = k.wire(WireType.COPPER, from, to);
 		k.idle(20);
 		heat(k, true);
 		k.focus(4, 2, 3).say("Right-click two Connectors with a Wire Coil to link them together");
-		engineer.leave();
+		if (engineer != null)
+			engineer.leave();
 		k.key(4, 2, 3).place("minecraft:oak_planks", 4, 1, 3).place("minecraft:oak_planks", 4, 2, 3).idle(4).visible(wire, false);
 		heat(k, false);
 		k.item("wirecoil_copper", 4, 2.6, 2.2, 4, 1, 1.4).say("Blocks in its path will break the Wire");

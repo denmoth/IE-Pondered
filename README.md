@@ -10,8 +10,8 @@ multiblock from the first block to the last, wires and voltage, conveyors, turre
 
 ![A player digs through a wall with an iron and a steel drill head](media/drill.webp)
 
-The one doing the work is you, skin and cape included. If you'd rather not be there, the config can keep you out of the
-scenes that manage without you, or out of all of them.
+The one doing the work is you, skin and cape included. If you'd rather not be there, the config can leave you only in the
+scenes that need you, or send Steve instead.
 
 ![A gun turret shoots two zombies](media/turret.webp)
 Available in English, Russian and Ukrainian.
