@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = mod_version
+group = 'com.denmoth'
+base.archivesName = "${mod_id}-${minecraft_version}"
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven { url = 'https://maven.createmod.net' } // Ponder, Flywheel
+    maven { url = 'https://raw.githubusercontent.com/denmoth/PonderedLib/maven' }
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+neoForge {
+    version = neoforge_version
+    runs {
+        client {
+            client()
+            gameDirectory = file('run')
+        }
+    }
+    mods { "${mod_id}" { sourceSet sourceSets.main } }
+}
+
+dependencies {
+    jarJar(implementation("com.denmoth:pondered_lib:[0.1.0,)"))
+    implementation "net.createmod.ponder:ponder-neoforge:${ponder_version}"
+    implementation "maven.modrinth:immersiveengineering:${ie_version}"
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    def props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+jar { from 'LICENSE' }

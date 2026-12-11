@@ -1,0 +1,5 @@
+pluginManagement { repositories { gradlePluginPortal() } }
+rootProject.name = 'ie_pondered'
+
+// with Pondered Lib cloned into the folder next to this one, that is used instead of the published one
+if (file('../Lib').exists()) includeBuild '../Lib'
