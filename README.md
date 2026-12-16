@@ -40,7 +40,7 @@ You need Java 21. Run `./gradlew build`, and the jar ends up in `build/libs`.
 
 ## Something's wrong?
 
-A scene that lies or leaves you more confused than before is a bug.
+A scene that lies, looks broken or leaves you more confused than before is a bug.
 [Leave an issue](https://github.com/denmoth/IE-Pondered/issues).
 
 Made with [Pondered Lib](https://github.com/denmoth/PonderedLib) and [Ponder](https://github.com/Creators-of-Create/Ponder).
