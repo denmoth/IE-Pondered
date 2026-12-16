@@ -19,10 +19,10 @@ Languages: English, Russian, Ukrainian.
 
 ## What you need
 
-- Minecraft 1.21.1 with NeoForge
-- [Immersive Engineering](https://modrinth.com/mod/immersiveengineering) 12
-- [Ponder](https://github.com/Creators-of-Create/Ponder) 1.0.82 or newer, or an up-to-date [Create](https://modrinth.com/mod/create),
-  which includes it
+- Minecraft 1.21.1
+- NeoForge 21.1+
+- [Immersive Engineering](https://modrinth.com/mod/immersiveengineering) 12+
+- [Ponder](https://github.com/Creators-of-Create/Ponder) 1.0.82+ or [Create](https://modrinth.com/mod/create)
 
 Get it from [Releases](https://github.com/denmoth/IE-Pondered/releases).
 
@@ -33,7 +33,7 @@ You need Java 21. Run `./gradlew build`, and the jar ends up in `build/libs`.
 ## Something's wrong?
 
 A scene that looks broken or leaves you more confused than before is a bug.
-[Tell me about it](https://github.com/denmoth/IE-Pondered/issues).
+[Leave an issue](https://github.com/denmoth/IE-Pondered/issues).
 
 Made with [Pondered Lib](https://github.com/denmoth/PonderedLib) and [Ponder](https://github.com/Creators-of-Create/Ponder).
 
