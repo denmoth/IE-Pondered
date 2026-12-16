@@ -24,8 +24,7 @@ Languages: English, Russian, Ukrainian.
 - [Ponder](https://github.com/Creators-of-Create/Ponder) 1.0.82 or newer. Up-to-date versions of [Create](https://modrinth.com/mod/create) bring it
   along; without Create, install Ponder on its own.
 
-[Pondered Lib](https://github.com/denmoth/PonderedLib), which the scenes are made with, is already inside the jar. Get it
-from [Releases](https://github.com/denmoth/IE-Pondered/releases).
+Get it from [Releases](https://github.com/denmoth/IE-Pondered/releases).
 
 ## Building
 
@@ -35,5 +34,7 @@ You need Java 21. Run `./gradlew build`, and the jar ends up in `build/libs`.
 
 A scene that looks broken or leaves you more confused than before is a bug.
 [Tell me about it](https://github.com/denmoth/IE-Pondered/issues).
+
+Made with [Pondered Lib](https://github.com/denmoth/PonderedLib) and [Ponder](https://github.com/Creators-of-Create/Ponder).
 
 [MIT](LICENSE). Immersive Engineering belongs to BluSunrize and its team; this is a fan addon.
