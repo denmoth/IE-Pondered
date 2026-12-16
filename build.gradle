@@ -30,7 +30,8 @@ neoForge {
 
 dependencies {
     jarJar(implementation("com.denmoth:pondered_lib:[0.1.0,)"))
-    implementation "net.createmod.ponder:ponder-neoforge:${ponder_version}"
+    // the oldest Ponder this works with (Create 6.0.0 ships it); later ones are published under another name
+    implementation("net.createmod.ponder:Ponder-NeoForge-1.21.1:${ponder_version}") { exclude group: 'fuzs.forgeconfigapiport' } // its pom lists the Fabric config port
     implementation "maven.modrinth:immersiveengineering:${ie_version}"
 }
 
