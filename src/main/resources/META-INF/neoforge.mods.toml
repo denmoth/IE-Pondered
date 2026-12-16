@@ -40,7 +40,7 @@ side = "CLIENT"
 [[dependencies.${mod_id}]]
 modId = "ponder"
 type = "required"
-versionRange = "[1.0.82,)"
+versionRange = "[1.0.39,)"
 ordering = "AFTER"
 side = "CLIENT"
 
