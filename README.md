@@ -1,7 +1,7 @@
 <p align="center"><img src="src/main/resources/ie_pondered.png" alt="Immersive Engineering: Pondered logo" width="200"></p>
 <h1 align="center">Immersive Engineering: Pondered</h1>
 
-Ponder scenes for Immersive Engineering, like the ones Create has for its own blocks.
+Create explains itself with Ponder scenes, Immersive Engineering hands you a book. This addon gives it the scenes.
 
 ![A player builds a crusher, and a zombie falls into it](media/crusher.webp)
 
@@ -31,8 +31,9 @@ from [Releases](https://github.com/denmoth/IE-Pondered/releases).
 
 You need Java 21. Run `./gradlew build`, and the jar ends up in `build/libs`.
 
-## Bugs
+## Something's wrong?
 
-Found a scene that's wrong or broken? [Open an issue](https://github.com/denmoth/IE-Pondered/issues).
+A scene that looks broken or leaves you more confused than before is a bug.
+[Tell me about it](https://github.com/denmoth/IE-Pondered/issues).
 
 [MIT](LICENSE). Immersive Engineering belongs to BluSunrize and its team; this is a fan addon.
