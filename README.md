@@ -9,7 +9,7 @@
     <a href="https://ko-fi.com/denmoth"><img alt="ko-fi" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy-minimal/donate/kofi-singular_vector.svg"></a>
 </div>
 
-Create explains itself with Ponder scenes, Immersive Engineering hands you a book. This addon gives it the scenes.
+Create explains itself with Ponder scenes, Immersive Engineering hands you a book. This addon gives IE the scenes.
 
 ![A player builds a crusher, and a zombie falls into it](media/crusher.webp)
 
@@ -40,9 +40,9 @@ You need Java 21. Run `./gradlew build`, and the jar ends up in `build/libs`.
 
 ## Something's wrong?
 
-A scene that looks broken or leaves you more confused than before is a bug.
+A scene that lies or leaves you more confused than before is a bug.
 [Leave an issue](https://github.com/denmoth/IE-Pondered/issues).
 
 Made with [Pondered Lib](https://github.com/denmoth/PonderedLib) and [Ponder](https://github.com/Creators-of-Create/Ponder).
 
-[MIT](LICENSE). Immersive Engineering belongs to BluSunrize and its team; this is a fan addon.
+[MIT](LICENSE). Not affiliated with BluSunrize or the Immersive Engineering team.
