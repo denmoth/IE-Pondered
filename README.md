@@ -21,8 +21,8 @@ Languages: English, Russian, Ukrainian.
 
 - Minecraft 1.21.1 with NeoForge
 - [Immersive Engineering](https://modrinth.com/mod/immersiveengineering) 12
-- [Ponder](https://github.com/Creators-of-Create/Ponder) 1.0.82 or newer. Up-to-date versions of [Create](https://modrinth.com/mod/create) bring it
-  along; without Create, install Ponder on its own.
+- [Ponder](https://github.com/Creators-of-Create/Ponder) 1.0.82 or newer, or an up-to-date [Create](https://modrinth.com/mod/create),
+  which includes it
 
 Get it from [Releases](https://github.com/denmoth/IE-Pondered/releases).
 
