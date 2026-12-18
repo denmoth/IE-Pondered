@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 on:
   release:
@@ -83,4 +83,4 @@ jobs:
           dependencies: |
             immersiveengineering(required){modrinth:immersiveengineering}{curseforge:immersive-engineering}
             pondered-lib(embedded){modrinth:pondered-lib}{curseforge:pondered-lib}
-            create(optional){modrinth:create}{curseforge:create}
+            create(required){modrinth:create}{curseforge:create}
