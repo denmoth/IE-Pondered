@@ -28,3 +28,6 @@ Immersive Engineering's own translations where those exist. If you know one of t
 
 Copy en_us.json, name the copy after your language's [code](https://minecraft.wiki/w/Language#Languages), translate the
 text after each colon and open a pull request. Leave the keys as they are.
+
+You don't have to be a native speaker. AI translations are fine too, both new languages and fixes to existing ones.
+Just say in the pull request that it's AI-made, so it ends up in the right table.
